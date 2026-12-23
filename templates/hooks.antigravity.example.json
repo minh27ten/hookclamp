@@ -1,0 +1,23 @@
+{
+  "hookclamp": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "npx hookclamp hook --config ./hookclamp.config.json",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "read_file|view_file|grep_search|find_by_name|edit_file|write_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx hookclamp hook --config ./hookclamp.config.json",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

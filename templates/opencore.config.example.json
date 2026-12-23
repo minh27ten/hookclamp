@@ -1,0 +1,50 @@
+{
+  "sourceDir": "../acme-monorepo",
+  "targetDir": "../acme-core",
+  "excludePaths": [
+    "src/pro",
+    "samples/pro-only",
+    "internal-notes",
+    "scripts/release-private.mjs",
+    "AGENTS.md"
+  ],
+  "replacements": [
+    {
+      "from": "src/stubs/pro-disabled.mjs",
+      "to": "src/pro/index.mjs"
+    }
+  ],
+  "stripPackageScripts": [
+    "build:pro",
+    "release:private",
+    "sync:public"
+  ],
+  "stripPackageFields": [
+    "private"
+  ],
+  "leakPolicy": {
+    "excludeDirs": [
+      "node_modules",
+      ".git"
+    ],
+    "forbiddenBasenames": [
+      "AGENTS.md",
+      "internal-roadmap.md"
+    ],
+    "forbiddenTokens": [
+      "acme-monorepo",
+      "ACME_PRIVATE_KEY"
+    ],
+    "forbiddenRegexes": [
+      "acme_secret_[a-z0-9]{12,}"
+    ],
+    "failOnAbsolutePaths": true
+  },
+  "verifyCommands": [
+    {
+      "id": "public-test",
+      "cmd": "npm test",
+      "summaryPattern": "pass\\s+\\d+"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "hooks": {
+    "sessionMessage": "hookclamp active | Read/write boundaries and git safety hooks are enforced.",
+    "readDeny": [
+      ".env",
+      ".env.*",
+      "**/secrets/**",
+      "dist/*.html",
+      "**/generated-index.json"
+    ],
+    "writeDeny": [
+      "dist/**",
+      "releases/**",
+      "coverage/**"
+    ],
+    "blockForcePush": true,
+    "allowForceWithLease": false,
+    "blockForceTag": true,
+    "blockShellReadBypass": true,
+    "shellDenyPatterns": [
+      "\\brm\\s+-rf\\s+/(?:\\s|$)"
+    ]
+  },
+  "gate": {
+    "logDir": ".hookclamp-logs",
+    "tailLines": 30,
+    "stages": [
+      {
+        "id": "lint",
+        "cmd": "npm run lint",
+        "quick": true
+      },
+      {
+        "id": "test",
+        "cmd": "npm test",
+        "quick": true,
+        "summaryPattern": "pass\\s+\\d+"
+      },
+      {
+        "id": "build",
+        "cmd": "npm run build",
+        "quick": false
+      },
+      {
+        "id": "doc-check",
+        "cmd": "npx hookclamp doc-check --config ./hookclamp.config.json",
+        "quick": true,
+        "summaryPattern": "PASS:\\s*\\d+\\s+file\\(s\\)"
+      }
+    ]
+  },
+  "docs": {
+    "rootDir": ".",
+    "lfCheckExtensions": [
+      ".md",
+      ".mjs",
+      ".json"
+    ],
+    "excludeDirs": [
+      "node_modules",
+      ".git",
+      "dist",
+      ".hookclamp-logs"
+    ],
+    "checkLocalLinks": true,
+    "gitignoreRequired": [
+      "node_modules/",
+      ".hookclamp-logs/"
+    ],
+    "versionSync": {
+      "sourcePackageJson": "package.json",
+      "targets": [
+        {
+          "file": "README.md",
+          "pattern": "version:\\s*([0-9]+\\.[0-9]+\\.[0-9]+)"
+        }
+      ]
+    }
+  }
+}

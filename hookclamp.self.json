@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "hooks": {
+    "sessionMessage": "hookclamp active | Enforce read/write/git boundaries deterministically before running tools.",
+    "readDeny": [
+      ".env",
+      ".env.*",
+      "**/secrets/**",
+      "dist/*.html"
+    ],
+    "writeDeny": [
+      "dist/**",
+      "releases/**"
+    ],
+    "blockForcePush": true,
+    "allowForceWithLease": false,
+    "blockForceTag": true,
+    "blockShellReadBypass": true,
+    "shellDenyPatterns": []
+  },
+  "gate": {
+    "logDir": ".hookclamp-logs",
+    "tailLines": 30,
+    "stages": [
+      {
+        "id": "validate-skills",
+        "cmd": "node bin/hookclamp.mjs validate-skills",
+        "quick": true,
+        "summaryPattern": "PASS:\\s*\\d+\\s+skill\\(s\\)"
+      },
+      {
+        "id": "test",
+        "cmd": "node --test test/*.test.mjs",
+        "quick": true,
+        "summaryPattern": "pass\\s+\\d+"
+      },
+      {
+        "id": "doc-check",
+        "cmd": "node bin/hookclamp.mjs doc-check --config ./hookclamp.self.json",
+        "quick": true,
+        "summaryPattern": "PASS:\\s*\\d+\\s+file\\(s\\)"
+      },
+      {
+        "id": "self-scan",
+        "cmd": "node bin/hookclamp.mjs scan . --exclude node_modules,.git,.hookclamp-logs --fail-on-abs-paths",
+        "quick": false,
+        "summaryPattern": "PASS:\\s*\\d+\\s+file\\(s\\)"
+      }
+    ]
+  },
+  "docs": {
+    "rootDir": ".",
+    "lfCheckExtensions": [
+      ".md",
+      ".mjs",
+      ".json",
+      ".svg"
+    ],
+    "excludeDirs": [
+      "node_modules",
+      ".git",
+      ".hookclamp-logs"
+    ],
+    "checkLocalLinks": true,
+    "gitignoreRequired": [
+      "node_modules/",
+      ".hookclamp-logs/"
+    ]
+  }
+}

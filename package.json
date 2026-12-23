@@ -1,0 +1,48 @@
+{
+  "name": "hookclamp",
+  "version": "0.1.0",
+  "description": "Zero-dependency deterministic guardrails for coding agents: dual-schema boundary hooks, compact verification gates with log offloading, doc parity checks, and fail-closed open-core exporting.",
+  "type": "module",
+  "license": "MIT",
+  "author": "minh27ten",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "hookclamp": "./bin/hookclamp.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/minh27ten/hookclamp.git"
+  },
+  "homepage": "https://github.com/minh27ten/hookclamp",
+  "bugs": {
+    "url": "https://github.com/minh27ten/hookclamp/issues"
+  },
+  "keywords": [
+    "hookclamp",
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "guardrails",
+    "hooks",
+    "open-core",
+    "developer-tools",
+    "zero-dependency"
+  ],
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    "templates/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "validate:skills": "node bin/hookclamp.mjs validate-skills",
+    "check:docs": "node bin/hookclamp.mjs doc-check --config ./hookclamp.self.json",
+    "scan:self": "node bin/hookclamp.mjs scan . --exclude node_modules,.git,.hookclamp-logs --fail-on-abs-paths",
+    "verify": "node bin/hookclamp.mjs gate --config ./hookclamp.self.json"
+  }
+}
